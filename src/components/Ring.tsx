@@ -2,11 +2,11 @@ export function Ring({ percent, label, size = 140 }: { percent: number; label?: 
   const r = 52, c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={`${label ?? "progress"} ${percent}%`}>
-      <circle cx="60" cy="60" r={r} fill="none" stroke="#e3e8f3" strokeWidth="12" />
+      <circle cx="60" cy="60" r={r} fill="none" stroke="var(--ring-track)" strokeWidth="12" />
       <circle cx="60" cy="60" r={r} fill="none" stroke="var(--brand)" strokeWidth="12" strokeLinecap="round"
         strokeDasharray={`${(c * percent) / 100} ${c}`} transform="rotate(-90 60 60)" />
       <text x="60" y="62" textAnchor="middle" fontSize="22" fontWeight="700" fill="currentColor">{percent}%</text>
-      {label && <text x="60" y="80" textAnchor="middle" fontSize="9" fill="#6b7893">{label}</text>}
+      {label && <text x="60" y="80" textAnchor="middle" fontSize="9" fill="var(--muted)">{label}</text>}
     </svg>
   );
 }
