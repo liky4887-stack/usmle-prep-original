@@ -1,7 +1,0 @@
-export function Bar({ percent, label }: { percent: number; label?: string }) {
-  return (
-    <div className="bar" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
-      <div className="fill" style={{ width: `${percent}%` }} />
-    </div>
-  );
-}

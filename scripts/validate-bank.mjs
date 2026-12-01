@@ -8,6 +8,8 @@ for (const q of bank.questions) {
   if (!Array.isArray(q.options) || q.options.length < 2) errs.push("options");
   else if (!q.options.some((o) => o.id === q.correctId)) errs.push("correctId");
   if (!q.explanation) errs.push("explanation");
+  if (!q.objective) errs.push("objective");
+  if (!q.topic) errs.push("topic");
   if (!q.provenance?.author || !q.provenance?.license) errs.push("provenance");
   if (q.provenance && !q.provenance.fixture && !q.provenance.reviewed) errs.push("not reviewed");
   if (errs.length) { bad++; console.error(`question ${q.id ?? "?"}: ${errs.join(", ")}`); }
